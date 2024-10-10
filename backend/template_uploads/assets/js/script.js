@@ -156,6 +156,19 @@
       innerHeight: 585
     });
 
+
+
+    $(document).ready(function() {
+      $('.accordion-button').off('click').on('click', function(e) {
+          const dataBsTarget = $(this).attr('data-bs-target');
+          const data = dataBsTarget.replace('#', '') + '-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2-2';
+          if ($(`#${data}`).hasClass('show')) {
+              $(`#${data}`).removeClass('show');
+          } else {
+              $(`#${data}`).addClass('show');
+          }
+      });
+  });
     initPreloader();
     initChocolat();
     initProductQty();
