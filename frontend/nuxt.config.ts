@@ -9,6 +9,7 @@ export default defineNuxtConfig({
         // { rel: 'stylesheet', href: 'bootstrap/dist/css/bootstrap.min.css' },
       ],
       // script: [{ src: 'https://unpkg.com/v-calendar' }],
+      script: [{ src: 'https://code.jquery.com/jquery-3.6.0.min.js' }]
     },
   },
   css: [
