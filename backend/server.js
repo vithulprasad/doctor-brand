@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+require("dotenv").config();
 
 const app = express();
 // parse requests of content-type - application/json
@@ -75,6 +76,7 @@ require("./app/routes/category/category.routes")(app);
 require("./app/routes/event/event.routes")(app);
 require("./app/routes/blog/blog.routes")(app);
 require("./app/routes/contactform.routes")(app);
+require("./app/routes/form.routes")(app);
 
 // set port, listen for requests
 const PORT = process.env.PORT || 8088;

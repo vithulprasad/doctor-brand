@@ -173,6 +173,69 @@
     initChocolat();
     initProductQty();
 
+    $('#contactForm').off('submit').on('submit', function (event) {
+      event.preventDefault(); // Prevents default form submission
+
+      const formData = {
+        name: $('input[name="name"]').val(),
+        email: $('input[name="email"]').val(),
+        query: $('select[name="query"]').val(),
+        message: $('textarea[name="message"]').val()
+      };
+
+      if (!formData.email) {
+        console.error("Email cannot be empty!");
+        return;
+      }
+
+      // Submit form using the API origin
+      $.ajax({
+        url: 'https://api.doctorbrand.in/api/submit-contact',
+        method: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(formData),
+        success: function (response) {
+          console.log("Form submitted successfully:", response);
+          alert("Form submitted successfully.");
+          $('#contactForm')[0].reset(); // Reset the form fields
+        },
+        error: function (xhr, status, error) {
+          console.error("Error submitting form:", error);
+          alert("An error occurred while submitting the form.");
+        }
+      });
+    });
+
+    $('.subscription-form-email').off('submit').on('submit', function (event) {
+      event.preventDefault(); // Prevents default form submission
+
+      const formData = {
+        email: $('input[name="email"]').val(),
+      };
+
+      if (!formData.email) {
+        console.error("Email cannot be empty!");
+        return;
+      }
+
+      // Submit form using the API origin
+      $.ajax({
+        url: 'https://api.doctorbrand.in/api/submit-subscription-email',
+        method: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(formData),
+        success: function (response) {
+          console.log("Form submitted successfully:", response);
+          alert("Form submitted successfully.");
+          $('.subscription-form-email')[0].reset(); // Reset the form fields
+        },
+        error: function (xhr, status, error) {
+          console.error("Error submitting form:", error);
+          alert("An error occurred while submitting the form.");
+        }
+      });
+    });
+
   }); // End of a document
 
 })(jQuery);
