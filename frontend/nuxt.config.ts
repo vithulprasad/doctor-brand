@@ -5,10 +5,13 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   app: {
     head: {
+      title: 'Doctor Brand',
       link: [
-        // { rel: 'stylesheet', href: 'bootstrap/dist/css/bootstrap.min.css' },
-      ],
-      // script: [{ src: 'https://unpkg.com/v-calendar' }],
+        { rel: 'icon', type: 'image/x-icon', href: '/logo.PNG' },
+        // For PNG or other formats
+     
+      ]
+  ,
       script: [{ src: 'https://code.jquery.com/jquery-3.6.0.min.js' }]
     },
   },
