@@ -1,9 +1,9 @@
 module.exports = {
   HOST: "localhost",
   USER: "root",
-  PASSWORD: "",
+  PASSWORD: "9074764296",
   DB: "cms_editor",
-  PORT: 3307,
+ 
   dialect: "mysql",
   pool: {
     max: 5,

@@ -26,6 +26,7 @@ const sendEmail = async (formData) => {
 
 // Function to send email for subscribtion form
 const sendSubscriptionEmail = async (formData) => {
+  console.log(formData,'this is the form data')
     const mailOptions = {
       from: process.env.EMAIL_FROM, 
       to: process.env.EMAIL_TO, 

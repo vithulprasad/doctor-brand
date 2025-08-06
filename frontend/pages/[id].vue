@@ -44,7 +44,7 @@ export default {
   // In your page/component
   mounted: async function () {
     await this.fetchPage(); // Wait for fetchPage to complete
-    // this.$nextTick(this.scrollToHash); // Call scrollToHash after render
+
     setTimeout(()=>{
       const hash = this.$route.hash;
       if (hash) {
